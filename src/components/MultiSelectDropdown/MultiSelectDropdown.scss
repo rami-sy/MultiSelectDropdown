@@ -1,0 +1,272 @@
+// Main dropdown component styles
+.multi-select-dropdown {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+
+  &.disabled {
+    opacity: 0.6;
+    pointer-events: none; // completely disable interaction
+  }
+
+  .dropdown-trigger {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px; // nice rounded corners
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease; // smooth transitions
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      border-color: #d1d5db; // subtle hover effect
+    }
+
+    &:focus-within {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); // focus ring
+    }
+  }
+
+  .selected-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+    align-items: center;
+    min-height: 24px;
+
+    .selected-option {
+      display: inline-flex;
+      align-items: center;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      gap: 6px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #e5e7eb;
+      }
+
+      .option-emoji {
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .option-label {
+        line-height: 1.2;
+      }
+
+      .remove-option {
+        background: none;
+        border: none;
+        color: #6b7280;
+        cursor: pointer;
+        padding: 0;
+        margin: 0;
+        font-size: 12px;
+        line-height: 1;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #d1d5db;
+          color: #374151;
+        }
+
+        &:focus {
+          outline: none;
+          background: #d1d5db;
+        }
+      }
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: #374151;
+      flex: 1;
+      min-width: 120px;
+      padding: 4px 0;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+  }
+
+  .dropdown-arrow {
+    margin-left: 8px;
+    color: #6b7280;
+    transition: transform 0.2s ease;
+    display: flex;
+    align-items: center;
+
+    &.rotated {
+      transform: rotate(180deg);
+    }
+
+    svg {
+      width: 14px;
+      height: 8px;
+    }
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    .options-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 0;
+
+      .option-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #374151;
+        gap: 8px;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background: #f9fafb;
+        }
+
+        &:active {
+          background: #f3f4f6;
+        }
+
+        .option-emoji {
+          font-size: 16px;
+          line-height: 1;
+        }
+
+        .option-label {
+          line-height: 1.4;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .no-options {
+      padding: 16px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+
+      .add-custom-option {
+        color: #6366f1;
+        cursor: pointer;
+        font-weight: 500;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: #4f46e5;
+        }
+      }
+    }
+  }
+
+  // Custom scrollbar for dropdown menu
+  .dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .dropdown-menu::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+
+  .dropdown-menu::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 480px) {
+    max-width: 100%;
+
+    .dropdown-trigger {
+      padding: 10px 14px;
+      min-height: 44px;
+    }
+
+    .selected-options {
+      .selected-option {
+        padding: 4px 6px;
+        font-size: 13px;
+
+        .option-emoji {
+          font-size: 14px;
+        }
+      }
+
+      .search-input {
+        font-size: 13px;
+        min-width: 100px;
+      }
+    }
+
+    .dropdown-menu {
+      .options-list {
+        .option-item {
+          padding: 10px 14px;
+          font-size: 13px;
+
+          .option-emoji {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animation for dropdown appearance
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.multi-select-dropdown .dropdown-menu {
+  animation: fadeIn 0.15s ease-out;
+}
